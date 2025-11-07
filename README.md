@@ -20,12 +20,15 @@ iosapp/
 │   │   ├── AppDelegate.swift         # 앱 초기화, FCM 설정
 │   │   ├── ViewController.swift      # WebView, 생체인증
 │   │   ├── Info.plist                # 앱 권한 및 설정
+│   │   ├── Sefra.entitlements        # Push Notifications, Associated Domains
 │   │   ├── GoogleService-Info.plist  # Firebase 설정
 │   │   ├── Assets.xcassets/          # 앱 아이콘 및 이미지
 │   │   └── Base.lproj/
 │   │       └── LaunchScreen.storyboard
-│   └── Podfile                 # CocoaPods 의존성
+│   ├── Podfile                 # CocoaPods 의존성
+│   └── exportOptions.plist     # IPA Export 설정
 ├── codemagic.yaml              # Codemagic CI/CD 설정
+├── APPLE_SETUP_GUIDE.md        # Apple Developer 설정 가이드
 └── README.md                   # 이 파일
 ```
 
@@ -148,6 +151,22 @@ publishing:
 2. https://appicon.co 에서 모든 사이즈 생성
 3. Xcode에서 `Assets.xcassets/AppIcon.appiconset`에 이미지 드래그 앤 드롭
 
+## 🔄 최신 업데이트 (Flutter 프로젝트 설정 반영)
+
+기존 Flutter sefra 프로젝트의 iOS 설정을 반영하여 호환성을 개선했습니다:
+
+### 변경사항
+- ✅ **Info.plist**: `NSAllowsArbitraryLoads` 활성화 (WebView 호환성)
+- ✅ **Sefra.entitlements**: Push Notifications + Associated Domains
+- ✅ **exportOptions.plist**: App Store 배포 설정 추가
+- ✅ **Podfile**: Static linkage + Firebase 헤더 오류 수정
+- ✅ **추가 권한**: Tracking, Local Network, Camera 권한 추가
+
+### Bundle Identifier 주의사항
+- 현재 설정: `sefra.kr`
+- Apple Developer Portal에서 먼저 Bundle ID를 등록해야 합니다
+- 상세 가이드: [APPLE_SETUP_GUIDE.md](APPLE_SETUP_GUIDE.md)
+
 ## 안드로이드와의 차이점
 
 | 기능 | Android | iOS |
@@ -158,6 +177,7 @@ publishing:
 | 푸시 알림 | FCM 직접 사용 | FCM + APNs |
 | 본인인증 | Intent 처리 | URL Scheme 처리 |
 | Device ID | ANDROID_ID | identifierForVendor |
+| 프레임워크 링크 | Dynamic | **Static** (Firebase 호환성) |
 
 ## JavaScript 인터페이스
 
