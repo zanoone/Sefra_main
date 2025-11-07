@@ -51,19 +51,9 @@
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsArbitraryLoads</key>
-		<false/>
-		<key>NSExceptionDomains</key>
-		<dict>
-			<key>sefra.kr</key>
-			<dict>
-				<key>NSIncludesSubdomains</key>
-				<true/>
-				<key>NSTemporaryExceptionAllowsInsecureHTTPLoads</key>
-				<false/>
-				<key>NSTemporaryExceptionRequiresForwardSecrecy</key>
-				<true/>
-			</dict>
-		</dict>
+		<true/>
+		<key>NSAllowsArbitraryLoadsInWebContent</key>
+		<true/>
 	</dict>
 
 	<!-- 생체인증 사용 이유 설명 (Face ID) -->
@@ -77,6 +67,18 @@
 	<!-- 사진 라이브러리 권한 (프로필 사진 등) -->
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>사진을 업로드하기 위해 접근이 필요합니다</string>
+
+	<!-- 추가 권한 -->
+	<key>NSUserTrackingUsageDescription</key>
+	<string>Sefra uses tracking to provide personalized services and improve user experience</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Sefra needs local network access to communicate with nearby devices</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>UIApplicationSupportsIndirectInputEvents</key>
+	<true/>
+	<key>CADisableMinimumFrameDurationOnPhone</key>
+	<true/>
 
 	<!-- URL Schemes (본인인증 등에서 앱으로 복귀) -->
 	<key>CFBundleURLTypes</key>

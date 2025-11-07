@@ -33,31 +33,23 @@ workflows:
       - name: Set up code signing settings on Xcode project
         script: |
           xcode-project use-profiles
-      - name: Setup iOS Entitlements
+      - name: Verify iOS Entitlements
         script: |
-          # Ensure Runner.entitlements exists
+          # Verify Sefra.entitlements exists
           if [ ! -f Sefra/Sefra/Sefra.entitlements ]; then
-            cat > Sefra/Sefra/Sefra.entitlements << 'ENTITLEMENTS'
-          <?xml version="1.0" encoding="UTF-8"?>
-          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-          <plist version="1.0">
-          <dict>
-            <key>aps-environment</key>
-            <string>production</string>
-            <key>com.apple.developer.associated-domains</key>
-            <array>
-              <string>applinks:sefra.kr</string>
-            </array>
-          </dict>
-          </plist>
-          ENTITLEMENTS
+            echo "⚠️ Warning: Sefra.entitlements not found!"
+            exit 1
+          else
+            echo "✅ Sefra.entitlements found"
+            cat Sefra/Sefra/Sefra.entitlements
           fi
       - name: Build ipa for distribution
         script: |
           xcode-project build-ipa \
             --workspace "$XCODE_WORKSPACE" \
             --scheme "$XCODE_SCHEME" \
-            --config "Release"
+            --config "Release" \
+            --export-options-plist "Sefra/exportOptions.plist"
     artifacts:
       - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
@@ -114,7 +106,8 @@ workflows:
           xcode-project build-ipa \
             --workspace "$XCODE_WORKSPACE" \
             --scheme "$XCODE_SCHEME" \
-            --config "Debug"
+            --config "Debug" \
+            --export-options-plist "Sefra/exportOptions.plist"
     artifacts:
       - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
